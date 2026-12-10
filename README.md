@@ -88,5 +88,5 @@ playground/    the topic folders (gitignored)
                  `uv run train.py` inside it uses this environment
 books/         PDFs (gitignored)
 datasets/      shared datasets and downloads (gitignored)
-notes/         study notes
+notes/         study notes (gitignored)
 ```

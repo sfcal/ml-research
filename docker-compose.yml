@@ -1,7 +1,7 @@
 services:
   marimo:
     build: .
-    image: ml-research-marimo
+    image: ghcr.io/sfcal/ml-research-marimo:latest
     ports:
       - "127.0.0.1:${MARIMO_PORT:-2718}:2718"
     environment:
