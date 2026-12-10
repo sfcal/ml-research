@@ -1,0 +1,33 @@
+# Environment (.venv is a symlink to .venv.nosync so iCloud Drive skips it)
+.venv
+.venv.nosync/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# marimo session caches
+__marimo__/
+
+# macOS
+.DS_Store
+
+# Secrets (MARIMO_TOKEN_PASSWORD for docker compose)
+.env
+
+# Per-machine Claude Code settings
+**/.claude/settings.local.json
+
+# Large or third-party files
+datasets/
+books/
+playground/
+
+# Lab outputs
+ISLP/labs/logs/
+ISLP/labs/lightning_logs/
+ISLP/labs/*.png
+ISLP/labs/*.pdf
+ISLP/labs/*.jpg
+lightning_logs/

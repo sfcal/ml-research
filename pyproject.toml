@@ -1,0 +1,70 @@
+[project]
+name = "ml-research"
+version = "0.1.0"
+description = "ML research notebooks: book labs, paper reproductions, experiments"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Core: what nearly every notebook needs.
+    "marimo>=0.26",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "plotly",
+    "statsmodels",
+    "tqdm",
+    # NumPy 2.4 made converting a 1-element array to a scalar an error (`"%f" % arr`,
+    # `y[i] = arr`); udlbook code does this throughout. ISLP_labs also pins 2.3.
+    "numpy>=2,<2.4",
+    # The ISLP labs pin 1.8; 1.10 removed ElasticNetCV(n_alphas=) and RocCurveDisplay(color=),
+    # which Ch06 and Ch09 use. Lift once ISLP_labs moves on.
+    "scikit-learn>=1.8,<1.9",
+    # PyTorch stack, shared by ISLP, udlbook and NNandDL
+    "torch",
+    "torchvision",
+    "torchinfo",
+    "torchmetrics",
+    "pytorch-lightning",
+    "umap-learn",
+    # ISLP labs
+    "ISLP>=0.5",
+    "lifelines",
+    "pygam",
+    "l0bnb",
+    "lxml",
+    "numba",
+    # Understanding Deep Learning labs
+    "mnist1d",
+    "networkx",
+    "transformers",
+    "pillow",
+    # autoresearch fork of karpathy/autoresearch
+    "ortools>=9.10",
+    "python-sat>=1.8.dev13",
+    # Legacy .ipynb notebooks
+    "jupyterlab",
+    "ipykernel",
+    "ipywidgets",
+    "ruff",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
+
+[tool.uv.sources]
+# ISLP Ch06 uses this fork branch (same pin as the upstream labs).
+l0bnb = { git = "https://github.com/jonathan-taylor/l0bnb.git", branch = "fix_inf" }
+# Linux (the Docker image) gets torch from the index below; macOS keeps PyPI's MPS build.
+torch = [{ index = "pytorch", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch"
+# CPU-only. For an NVIDIA GPU server use https://download.pytorch.org/whl/cu130, then
+# `uv lock`, rebuild the image, and uncomment the GPU block in docker-compose.yml.
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["autoresearch"]

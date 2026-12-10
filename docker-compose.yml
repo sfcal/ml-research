@@ -1,0 +1,23 @@
+services:
+  marimo:
+    build: .
+    image: ml-research-marimo
+    ports:
+      - "127.0.0.1:${MARIMO_PORT:-2718}:2718"
+    environment:
+      - MARIMO_TOKEN_PASSWORD=${MARIMO_TOKEN_PASSWORD:-}
+    volumes:
+      - .:/workspace
+      - cache:/home/marimo/.cache
+    restart: unless-stopped
+    # NVIDIA GPU server (after switching the torch index in pyproject.toml to CUDA):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  cache:
