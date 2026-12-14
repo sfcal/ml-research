@@ -44,6 +44,9 @@ uses; set `MARIMO_PORT` in `.env` to change it). How it fits together:
 - The image holds only the environment (`uv sync --frozen` from `uv.lock`, into `/opt/venv`).
   The repo is mounted at `/workspace`, so notebooks you edit in the browser are the files here,
   and `datasets/` and lab outputs land here too. Rebuild after changing dependencies.
+- The image is also published to `ghcr.io/sfcal/ml-research-marimo` by a GitHub Actions workflow
+  whenever `Dockerfile`, `pyproject.toml` or `uv.lock` change on `main`. On another machine, skip
+  the build: `docker compose pull && docker compose up -d --no-build`.
 - Torch on Linux is the CPU build (from PyTorch's CPU index, set in `pyproject.toml`); your Mac
   keeps the regular build, which uses the Apple GPU. For an NVIDIA GPU server: change the
   `pytorch` index URL in `pyproject.toml` to `https://download.pytorch.org/whl/cu130`, run
