@@ -51,6 +51,11 @@ dependencies = [
 [tool.uv]
 environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
 
+[tool.uv.sources]
+# ISLP Ch06 uses this fork branch (same pin as the upstream labs).
+l0bnb = { git = "https://github.com/jonathan-taylor/l0bnb.git", branch = "fix_inf" }
+# The Docker image: x86_64 gets torch's CUDA build, arm64 the CPU one; macOS keeps PyPI's MPS
+# build.
 torch = [
     { index = "pytorch-cuda", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
     { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine != 'x86_64'" },
